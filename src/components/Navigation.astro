@@ -1,0 +1,138 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+export interface Props {
+  currentPath: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navItems = [
+  { name: 'Home', path: '/' },
+  {
+    name: 'Guides',
+    path: '/guides/',
+    children: [
+      { name: 'All Guides', path: '/guides/' },
+      { name: 'What Are Stablecoins?', path: '/guides/what-are-stablecoins/' },
+      { name: 'How to Trade', path: '/guides/how-to-trade-stablecoins/' },
+      { name: 'Stablecoin Types', path: '/guides/stablecoin-types-explained/' },
+    ],
+  },
+  { name: 'Exchanges', path: '/exchanges/' },
+  {
+    name: 'Strategies',
+    path: '/strategies/',
+    children: [
+      { name: 'All Strategies', path: '/strategies/' },
+      { name: 'Arbitrage', path: '/strategies/stablecoin-arbitrage/' },
+      { name: 'Yield Farming', path: '/strategies/stablecoin-yield-farming/' },
+    ],
+  },
+  { name: 'Blog', path: '/blog/' },
+  { name: 'About', path: '/about/' },
+];
+
+function isActive(path: string) {
+  return currentPath === path || (path !== '/' && currentPath.startsWith(path));
+}
+---
+
+<nav class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent to-accent-dark flex items-center justify-center">
+          <span class="text-white font-bold text-lg">£</span>
+        </div>
+        <span class="text-xl font-bold text-white">Stablecoin<span class="text-accent-light">Trader</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden lg:flex items-center gap-1">
+        {navItems.map((item) => (
+          <div class="relative group">
+            <a
+              href={item.path}
+              class={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive(item.path)
+                  ? 'text-accent bg-accent/10'
+                  : 'text-slate-300 hover:text-white hover:bg-slate-800'
+              }`}
+            >
+              {item.name}
+              {item.children && (
+                <svg class="inline-block w-3 h-3 ml-1 -mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              )}
+            </a>
+            {item.children && (
+              <div class="absolute top-full left-0 mt-1 w-60 bg-slate-900 rounded-xl shadow-xl border border-slate-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pt-1">
+                <div class="p-2">
+                  {item.children.map((child) => (
+                    <a
+                      href={child.path}
+                      class="block px-3 py-2 rounded-lg text-sm text-slate-300 hover:text-accent hover:bg-slate-800 transition-colors"
+                    >
+                      {child.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <!-- Right side -->
+      <div class="flex items-center gap-3">
+        <ThemeToggle />
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950">
+    <div class="px-4 py-3 space-y-1">
+      {navItems.map((item) => (
+        <>
+          <a
+            href={item.path}
+            class={`block px-3 py-2 rounded-lg text-sm font-medium ${
+              isActive(item.path)
+                ? 'text-accent bg-accent/10'
+                : 'text-slate-300'
+            }`}
+          >
+            {item.name}
+          </a>
+          {item.children?.slice(1).map((child) => (
+            <a
+              href={child.path}
+              class="block pl-8 pr-3 py-2 rounded-lg text-sm text-slate-400"
+            >
+              {child.name}
+            </a>
+          ))}
+        </>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  }
+</script>

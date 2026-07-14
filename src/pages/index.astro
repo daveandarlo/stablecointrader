@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ExchangeCard from '../components/ExchangeCard.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const blogPosts = (await getCollection('blog')).slice(0, 3);
+const exchanges = await getCollection('exchanges');
+const strategies = await getCollection('strategies');
+
+const featuredGuides = guides.filter(g => g.data.featured).slice(0, 3);
+const featuredExchanges = exchanges.filter(e => e.data.featured).slice(0, 3);
+const featuredStrategies = strategies.filter(s => s.data.featured).slice(0, 3);
+---
+
+<Layout title="Stablecoin Trading UK - Guides, Reviews & Strategies" description="Your complete UK resource for stablecoin trading. Expert guides, exchange reviews, trading strategies, and market insights. Learn to trade USDT, USDC, DAI and more.">
+  <HeroSection />
+
+  <!-- Featured Guides -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h2 class="section-title">Start Here</h2>
+      <p class="section-subtitle mx-auto">New to stablecoin trading? Begin with our essential guides.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {(featuredGuides.length > 0 ? featuredGuides : guides.slice(0, 3)).map((guide) => (
+        <ArticleCard
+          title={guide.data.title}
+          description={guide.data.description}
+          url={`/guides/${guide.id}/`}
+          pubDate={guide.data.pubDate}
+          tags={guide.data.tags}
+          image={guide.data.image}
+        />
+      ))}
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="/guides/" class="btn-secondary">View All Guides <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <!-- Top Exchanges -->
+  <section class="bg-slate-900/50 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="section-title">Top Stablecoin Exchanges</h2>
+        <p class="section-subtitle mx-auto">Honest, in-depth reviews of the best exchanges for trading stablecoins in the UK.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {(featuredExchanges.length > 0 ? featuredExchanges : exchanges.slice(0, 3)).map((exchange) => (
+          <ExchangeCard
+            title={exchange.data.title}
+            description={exchange.data.description}
+            url={`/exchanges/${exchange.id}/`}
+            rating={exchange.data.rating}
+            pros={exchange.data.pros?.slice(0, 4)}
+          />
+        ))}
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="/exchanges/" class="btn-secondary">View All Exchanges <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trading Strategies -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h2 class="section-title">Trading Strategies</h2>
+      <p class="section-subtitle mx-auto">Proven strategies for profiting from stablecoins — from arbitrage to yield farming.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {(featuredStrategies.length > 0 ? featuredStrategies : strategies.slice(0, 3)).map((strategy) => (
+        <ArticleCard
+          title={strategy.data.title}
+          description={strategy.data.description}
+          url={`/strategies/${strategy.id}/`}
+          pubDate={strategy.data.pubDate}
+          tags={[strategy.data.difficulty, ...strategy.data.tags]}
+        />
+      ))}
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="/strategies/" class="btn-secondary">View All Strategies <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section class="bg-slate-900/50 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="section-title">Latest News</h2>
+        <p class="section-subtitle mx-auto">Stay up to date with stablecoin regulation, market trends, and industry news.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        {blogPosts.map((post) => (
+          <ArticleCard
+            title={post.data.title}
+            description={post.data.description}
+            url={`/blog/${post.id}/`}
+            pubDate={post.data.pubDate}
+            tags={post.data.tags}
+          />
+        ))}
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="/blog/" class="btn-secondary">Read More <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <NewsletterSignup />
+  </section>
+</Layout>

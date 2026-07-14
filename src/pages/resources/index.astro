@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Resources - StablecoinTrader UK" description="Free resources including a glossary of stablecoin terms, UK regulatory guides, and trading tools.">
+  <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white py-16 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-4xl mb-4">📚</div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Resources</h1>
+      <p class="text-lg text-slate-400 max-w-2xl">Free tools, guides, and references to help you navigate the world of stablecoin trading.</p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="card p-8 group">
+        <div class="text-3xl mb-4">📖</div>
+        <h2 class="text-xl font-semibold text-white mb-2">Glossary of Stablecoin Terms</h2>
+        <p class="text-sm text-slate-400 mb-4">Key definitions for the stablecoin ecosystem:</p>
+        <ul class="space-y-3 text-sm text-slate-400">
+          <li><strong class="text-accent">Stablecoin</strong> — A cryptocurrency designed to maintain a stable value relative to a reference asset (typically USD or GBP)</li>
+          <li><strong class="text-accent">USDT</strong> — Tether, the largest stablecoin by market cap, pegged to the US Dollar</li>
+          <li><strong class="text-accent">USDC</strong> — USD Coin, a fully-backed stablecoin issued by Circle</li>
+          <li><strong class="text-accent">DAI</strong> — A decentralised stablecoin backed by crypto collateral, governed by MakerDAO</li>
+          <li><strong class="text-accent">Depegging</strong> — When a stablecoin loses its peg to the target asset (e.g., drops below $1)</li>
+          <li><strong class="text-accent">Arbitrage</strong> — Profiting from price differences of the same asset across different exchanges</li>
+          <li><strong class="text-accent">Yield Farming</strong> — Earning returns by providing stablecoin liquidity to DeFi protocols</li>
+          <li><strong class="text-accent">Liquidity Pool</strong> — A pool of tokens locked in a smart contract that enables decentralised trading</li>
+          <li><strong class="text-accent">Slippage</strong> — The difference between expected and actual trade price</li>
+          <li><strong class="text-accent">MiCA</strong> — Markets in Crypto-Assets Regulation, EU framework for cryptoassets including stablecoins</li>
+          <li><strong class="text-accent">FCA</strong> — Financial Conduct Authority, the UK's financial regulator</li>
+          <li><strong class="text-accent">CBDC</strong> — Central Bank Digital Currency, a digital currency issued by a central bank</li>
+        </ul>
+      </div>
+
+      <div class="card p-8 group">
+        <div class="text-3xl mb-4">❓</div>
+        <h2 class="text-xl font-semibold text-white mb-2">Frequently Asked Questions</h2>
+        <div class="space-y-4 text-sm text-slate-400">
+          <div>
+            <p class="font-medium text-white mb-1">Are stablecoins safe?</p>
+            <p>Stablecoins are generally considered less volatile than other cryptocurrencies, but they are not risk-free. Risks include depegging, smart contract failures, regulatory action, and issuer insolvency. Never invest more than you can afford to lose.</p>
+          </div>
+          <div>
+            <p class="font-medium text-white mb-1">Do I need to pay tax on stablecoin trading in the UK?</p>
+            <p>Yes. HMRC treats stablecoins as cryptoassets. Capital Gains Tax applies to profits from disposal, and Income Tax may apply to staking or yield rewards. Consult a qualified tax advisor.</p>
+          </div>
+          <div>
+            <p class="font-medium text-white mb-1">Which stablecoins are best for trading?</p>
+            <p>USDT and USDC are the most liquid and widely supported. DAI is popular for DeFi. BUSD and others have regulatory issues in some jurisdictions. Always research current status.</p>
+          </div>
+          <div>
+            <p class="font-medium text-white mb-1">Can I earn interest on stablecoins?</p>
+            <p>Yes. You can earn yield through DeFi lending (Aave, Compound), liquidity provision, staking, and centralised platforms. Yields range from 3% to 15%+, but higher returns come with higher risk.</p>
+          </div>
+          <div>
+            <p class="font-medium text-white mb-1">What causes stablecoins to depeg?</p>
+            <p>Depegging can be caused by loss of confidence in the issuer, insufficient reserves, market panic, regulatory action, or smart contract exploits. The Terra/UST collapse in 2022 is the most famous example.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-8 group">
+        <div class="text-3xl mb-4">🔗</div>
+        <h2 class="text-xl font-semibold text-white mb-2">Useful Links</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="https://www.fca.org.uk/cryptoassets" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-light transition-colors">FCA Cryptoassets Guidance →</a></li>
+          <li><a href="https://www.gov.uk/government/publications/cryptoassets-for-individuals" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-light transition-colors">HMRC Cryptoassets for Individuals →</a></li>
+          <li><a href="https://www.bankofengland.co.uk/stablecoins" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-light transition-colors">Bank of England Stablecoins →</a></li>
+          <li><a href="https://tether.to" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-light transition-colors">Tether (USDT) →</a></li>
+          <li><a href="https://www.circle.com/en/usdc" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-light transition-colors">Circle (USDC) →</a></li>
+          <li><a href="https://makerdao.com" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-light transition-colors">MakerDAO (DAI) →</a></li>
+          <li><a href="https://www.coingecko.com/en/categories/stablecoins" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent-light transition-colors">CoinGecko Stablecoin Rankings →</a></li>
+        </ul>
+      </div>
+
+      <div class="card p-8 group">
+        <div class="text-3xl mb-4">⚖️</div>
+        <h2 class="text-xl font-semibold text-white mb-2">UK Regulatory Framework</h2>
+        <p class="text-sm text-slate-400 mb-4">Overview of key UK regulations relevant to stablecoin trading:</p>
+        <ul class="space-y-3 text-sm text-slate-400">
+          <li><strong class="text-white">Financial Services and Markets Act 2023</strong> — Brought stablecoins used for payment into UK regulatory perimeter</li>
+          <li><strong class="text-white">Money Laundering Regulations 2017</strong> — AML/KYC requirements for cryptoasset businesses</li>
+          <li><strong class="text-white">FCA Cryptoasset Registration</strong> — Crypto firms operating in the UK must register with the FCA</li>
+          <li><strong class="text-white">HMRC Cryptoassets Manual</strong> — Tax guidance for cryptoassets including stablecoins</li>
+          <li><strong class="text-white">MiCA Regulation (EU)</strong> — EU framework affecting stablecoin issuers, relevant for UK traders using EU platforms</li>
+          <li><strong class="text-white">Bank of England Stablecoin Framework</strong> — BoE's regulatory approach to systemic stablecoins</li>
+        </ul>
+        <p class="mt-4 text-xs text-slate-500">This is a summary only. Consult official sources for complete regulatory information.</p>
+      </div>
+    </div>
+  </section>
+</Layout>

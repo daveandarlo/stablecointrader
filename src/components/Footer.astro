@@ -1,0 +1,61 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-slate-950 text-white mt-20 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Brand -->
+      <div class="md:col-span-1">
+        <a href="/" class="flex items-center gap-2 text-xl font-bold text-white">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-accent-dark flex items-center justify-center">
+            <span class="text-white font-bold text-sm">£</span>
+          </div>
+          Stablecoin<span class="text-accent-light">Trader</span>
+        </a>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+          Your UK guide to stablecoin trading. Exchange reviews, trading strategies, and market insights.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><a href="/guides/" class="text-sm text-slate-400 hover:text-accent transition-colors">Guides</a></li>
+          <li><a href="/strategies/" class="text-sm text-slate-400 hover:text-accent transition-colors">Strategies</a></li>
+          <li><a href="/exchanges/" class="text-sm text-slate-400 hover:text-accent transition-colors">Exchange Reviews</a></li>
+          <li><a href="/blog/" class="text-sm text-slate-400 hover:text-accent transition-colors">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h4 class="font-semibold text-white mb-4">Company</h4>
+        <ul class="space-y-2">
+          <li><a href="/about/" class="text-sm text-slate-400 hover:text-accent transition-colors">About Us</a></li>
+          <li><a href="/contact/" class="text-sm text-slate-400 hover:text-accent transition-colors">Contact</a></li>
+          <li><a href="/resources/" class="text-sm text-slate-400 hover:text-accent transition-colors">Resources</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 class="font-semibold text-white mb-4">Legal</h4>
+        <ul class="space-y-2">
+          <li><a href="/contact/" class="text-sm text-slate-400 hover:text-accent transition-colors">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="mt-10 pt-6 border-t border-slate-800">
+      <p class="text-xs text-slate-500 leading-relaxed">
+        <strong>Disclaimer:</strong> This website provides educational content and information about stablecoin trading. Nothing on this site constitutes financial advice, investment advice, or a recommendation to buy, sell, or hold any cryptocurrency or asset. Stablecoins and cryptoassets are volatile and can result in total loss of capital. Always consult a qualified financial advisor before making investment decisions. Capital is at risk.
+      </p>
+      <p class="mt-3 text-xs text-slate-600">
+        &copy; {currentYear} stablecointrader.co.uk. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>

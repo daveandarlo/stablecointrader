@@ -1,0 +1,87 @@
+---
+import Layout from './Layout.astro';
+const { title, description, image, canonical } = Astro.props;
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+  pubDate?: Date;
+  updatedDate?: Date;
+  author?: string;
+  tags?: string[];
+  category?: string;
+}
+---
+
+<Layout title={title} description={description} image={image} canonical={canonical}>
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12" itemscope itemtype="https://schema.org/Article">
+    <meta itemprop="datePublished" content={Astro.props.pubDate?.toISOString()} />
+    <meta itemprop="dateModified" content={(Astro.props.updatedDate || Astro.props.pubDate)?.toISOString()} />
+    <meta itemprop="author" content={Astro.props.author || 'StablecoinTrader'} />
+    <meta itemprop="publisher" content="StablecoinTrader.co.uk" />
+
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center gap-2 text-sm text-slate-400 mb-8" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-accent transition-colors">Home</a>
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+      <a href={`/${Astro.props.category || ''}/`} class="hover:text-accent transition-colors capitalize">
+        {Astro.props.category || 'Guides'}
+      </a>
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+      <span class="text-slate-400 truncate">{title}</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="mb-10">
+      {Astro.props.tags && Astro.props.tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mb-4">
+          {Astro.props.tags.map((tag) => (
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-accent/10 text-accent">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4" itemprop="headline">
+        {title}
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-4 text-sm text-slate-400">
+        <span>{Astro.props.author || 'StablecoinTrader'}</span>
+        <span class="w-1 h-1 rounded-full bg-slate-500"></span>
+        <time datetime={Astro.props.pubDate?.toISOString()}>
+          {Astro.props.pubDate?.toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'long', year: 'numeric'
+          })}
+        </time>
+        {Astro.props.updatedDate && (
+          <>
+            <span class="w-1 h-1 rounded-full bg-slate-500"></span>
+            <span>Updated: {Astro.props.updatedDate.toLocaleDateString('en-GB', {
+              day: 'numeric', month: 'long', year: 'numeric'
+            })}</span>
+          </>
+        )}
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="prose prose-lg max-w-none prose-headings:text-white prose-a:text-accent prose-strong:text-white prose-code:text-accent prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-700" itemprop="articleBody">
+      <slot />
+    </div>
+
+    <!-- Affiliate Disclaimer -->
+    <div class="mt-12 p-4 bg-slate-900 rounded-xl border border-slate-700">
+      <p class="text-xs text-slate-400">
+        <strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links. We may earn a commission at no extra cost to you. This does not affect our editorial independence. Always do your own research before trading. Capital at risk.
+      </p>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,50 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  url: string;
+  pubDate: Date;
+  tags?: string[];
+  image?: string;
+  variant?: 'default' | 'featured';
+}
+
+const { title, description, url, pubDate, tags = [], image, variant = 'default' } = Astro.props;
+const formattedDate = pubDate.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<a
+  href={url}
+  class={`card group block overflow-hidden ${variant === 'featured' ? 'md:col-span-2 md:grid md:grid-cols-2' : ''}`}
+>
+  {image && (
+    <div class={`${variant === 'featured' ? 'h-full min-h-[200px]' : 'h-48'} bg-gradient-to-br from-accent/10 to-slate-800 flex items-center justify-center overflow-hidden`}>
+      <div class="text-4xl opacity-20 group-hover:scale-110 transition-transform duration-500">📄</div>
+    </div>
+  )}
+  <div class="p-6">
+    <div class="flex flex-wrap gap-2 mb-3">
+      {tags.slice(0, 3).map((tag) => (
+        <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-accent/10 text-accent">
+          {tag}
+        </span>
+      ))}
+    </div>
+    <h3 class="font-semibold text-lg text-white group-hover:text-accent transition-colors mb-2">
+      {title}
+    </h3>
+    <p class="text-sm text-slate-400 mb-3 line-clamp-2">
+      {description}
+    </p>
+    <div class="flex items-center justify-between">
+      <time class="text-xs text-slate-500" datetime={pubDate.toISOString()}>{formattedDate}</time>
+      <span class="text-sm font-medium text-accent group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+        Read more <span aria-hidden="true">&rarr;</span>
+      </span>
+    </div>
+  </div>
+</a>
