@@ -8,6 +8,8 @@ featured: true
 category: "blog"
 ---
 
+> **Update (7 August 2026):** The Senate did not vote before the recess. Senate Majority Leader John Thune confirmed the CLARITY Act vote is now expected mid-September when the chamber returns. Passage odds in 2026 have dropped to a record low of roughly **20%** — and if Congress stalls, the SEC may draft its own rules instead. The analysis below remains the framework for what happens next.
+
 The US Senate is facing a make-or-break week for the **CLARITY Act** (Digital Asset Market Clarity Act). Senate Majority Leader John Thune is pushing for a floor vote before the chamber recesses on **7 August 2026** — but the outcome is far from certain. Here's what every stablecoin trader needs to know.
 
 ## Where Things Stand
